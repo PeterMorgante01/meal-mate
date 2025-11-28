@@ -1,26 +1,22 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Simple / cool dark blog look */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #020617; /* slate-950-ish */
+  color: #e5e7eb;            /* slate-200-ish */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Reusable card style (no @apply, just plain CSS) */
+.card {
+  background-color: rgba(15, 23, 42, 0.85); /* dark slate */
+  border: 1px solid #020617;
+  border-radius: 1rem; /* 16px */
+  padding: 1.25rem;    /* 20px */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
