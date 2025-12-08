@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meal Mate – Smart Recipe & Meal Planner
 
-## Getting Started
+Meal Mate is a small Next.js app built for **CPAN 144 – Advanced Front End Programming**.  
+The goal is to make weekly meal planning feel less overwhelming by giving you:
 
-First, run the development server:
+- A simple **home dashboard** with a quick idea generator
+- A **recipe browser** with basic search and filters
+- A **weekly meal planner** that updates live as you type
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The project is being developed in phases. This repository currently reflects **Phase 2** of the assignment.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** Next.js 16 (App Router) with React
+- **Language:** TypeScript
+- **Styling:** Custom CSS + Tailwind-style utility classes + CSS Modules
+- **State Management:** React hooks (`useState`, `useMemo`)
+- **API Prep:** Placeholder module ready for integration with the Spoonacular API (Phase 3)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure (high level)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+meal-mate/
+  app/
+    page.tsx              # Home page
+    recipes/
+      page.tsx            # Recipes list + search/filter
+      [id]/
+        page.tsx          # Dynamic recipe details page
+    planner/
+      page.tsx            # Weekly meal planner
+  components/
+    navbar.tsx
+    footer.tsx
+    homequickidea.tsx
+    mealplanner.tsx
+    recipesearch.tsx
+    recipesearch.module.css
+  data/
+    sampleRecipes.ts      # Local sample recipe data + helpers
+  lib/
+    apiPlaceHolder.ts     # Placeholder for future Spoonacular API calls
+  public/
+  globals.css
+  layout.tsx
+  README.md
