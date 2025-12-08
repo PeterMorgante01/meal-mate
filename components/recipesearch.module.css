@@ -1,0 +1,21 @@
+.filterLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #9ca3af; /* slate-400-ish */
+}
+
+.filterSelect {
+  border-radius: 0.75rem;
+}
+
+.tagPill {
+  border-radius: 9999px;
+  border: 1px solid #1f2937; /* slate-800-ish */
+  padding: 0.15rem 0.6rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #e5e7eb;
+  background-color: #020617; /* slate-950-ish */
+}

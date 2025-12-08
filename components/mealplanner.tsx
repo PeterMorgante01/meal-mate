@@ -13,14 +13,22 @@ interface DayPlanCardProps {
 }
 
 function DayPlanCard({ day, meal, onChange }: DayPlanCardProps) {
+  const isFilled = meal.trim().length > 0;
+
   return (
-    <div className="space-y-2 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+    <div
+      className={`space-y-2 rounded-2xl border p-4 transition ${
+        isFilled
+          ? "border-emerald-500/80 bg-slate-900"
+          : "border-slate-800 bg-slate-950/70"
+      }`}
+    >
       <h3 className="text-sm font-semibold text-slate-100">{day}</h3>
       <textarea
         value={meal}
         onChange={(e) => onChange(day, e.target.value)}
         placeholder="Type a quick dinner idea..."
-        className="h-20 w-full resize-none rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 outline-none focus:ring-2 focus:ring-emerald-500/70 md:text-sm"
+        className="h-20 w-full resize-none rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2 text-xs text-slate-100 outline-none focus:ring-2 focus:ring-emerald-500/70 md:text-sm"
       />
       <p className="text-[11px] text-slate-400">
         Keep it short and realistic – “Taco night” is perfect.
@@ -47,10 +55,36 @@ export default function MealPlanner() {
     }));
   };
 
+  const clearPlan = () => {
+    setPlan({
+      Mon: "",
+      Tue: "",
+      Wed: "",
+      Thu: "",
+      Fri: "",
+      Sat: "",
+      Sun: "",
+    });
+  };
+
   const hasAnyMeals = Object.values(plan).some((v) => v.trim() !== "");
 
   return (
     <section className="card mt-4 space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-slate-400 md:text-sm">
+          Type one simple idea for each day – you can mix takeout, leftovers,
+          and real cooking nights.
+        </p>
+        <button
+          type="button"
+          onClick={clearPlan}
+          className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300 transition hover:border-emerald-500 hover:text-emerald-300"
+        >
+          Clear week
+        </button>
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
         {days.map((day) => (
           <DayPlanCard
